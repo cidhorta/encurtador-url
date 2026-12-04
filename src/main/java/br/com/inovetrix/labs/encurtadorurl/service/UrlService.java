@@ -2,6 +2,7 @@ package br.com.inovetrix.labs.encurtadorurl.service;
 
 import br.com.inovetrix.labs.encurtadorurl.model.UrlMapping;
 import br.com.inovetrix.labs.encurtadorurl.repository.UrlMappingRepository;
+import br.com.inovetrix.labs.encurtadorurl.exception.UrlNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -30,6 +31,6 @@ public class UrlService {
     }
 
     public UrlMapping obterUrlOriginal(String shortCode){
-        return repository.findByShortCode(shortCode).orElseThrow(() -> new RuntimeException("URL não encontrada para o código" +shortCode));
+        return repository.findByShortCode(shortCode).orElseThrow(() -> new UrlNotFoundException("URL não encontrada para o código" +shortCode));
     }
 }
