@@ -24,7 +24,7 @@ public class UrlService {
         UrlMapping mapping = new UrlMapping();
         mapping.setOriginalUrl(originalUrl);
         mapping.setShortCode(shortCode);
-        mapping.setCreateAt(LocalDateTime.now());
+        mapping.setCreatedAt(LocalDateTime.now());
 
         return repository.save(mapping);
     }

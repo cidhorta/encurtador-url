@@ -15,7 +15,7 @@ public class UrlMapping {
     @Column(nullable = false, unique = true)
     private String shortCode;
 
-    private LocalDateTime createAt;
+    private LocalDateTime createdAt;
 
 
     @Override
@@ -24,7 +24,7 @@ public class UrlMapping {
                 "id=" + id +
                 ", originalUrl='" + originalUrl + '\'' +
                 ", shortCode='" + shortCode + '\'' +
-                ", createAt=" + createAt +
+                ", createdAt=" + createdAt +
                 '}';
     }
 
@@ -53,11 +53,11 @@ public class UrlMapping {
         this.shortCode = shortCode;
     }
 
-    public LocalDateTime getCreateAt() {
-        return createAt;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setCreateAt(LocalDateTime createAt) {
-        this.createAt = createAt;
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 }
