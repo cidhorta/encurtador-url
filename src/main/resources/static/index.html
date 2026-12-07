@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encurtador de URL</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
+        .container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align: center; width: 350px; }
+        h2 { color: #333; margin-bottom: 1.5rem; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #0056b3; }
+        #resultado { margin-top: 20px; font-weight: bold; color: #333; word-break: break-all; }
+        .erro { color: #dc3545 !important; }
+        .sucesso a { color: #28a745; text-decoration: none; }
+        .sucesso a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Encurtador</h2>
+    <input type="url" id="urlInput" placeholder="https://exemplo.com/link-longo" required>
+    <button id="btnEncurtar">Encurtar URL</button>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    class EncurtadorApp {
+        constructor() {
+            this.inputElement = document.getElementById('urlInput');
+            this.resultadoElement = document.getElementById('resultado');
+            this.btnElement = document.getElementById('btnEncurtar');
+
+            this.btnElement.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.encurtar();
+            });
+        }
+
+        async encurtar() {
+            const urlOriginal = this.inputElement.value;
+
+            if (!urlOriginal) {
+                this.mostrarErro('Por favor, insira uma URL válida.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/encurtar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ originalUrl: urlOriginal })
+                });
+
+                if (!response.ok) throw new Error('Falha ao comunicar com a API');
+
+                const data = await response.json();
+                this.mostrarSucesso(data.shortCode);
+
+            } catch (error) {
+                this.mostrarErro(error.message);
+            }
+        }
+
+        mostrarSucesso(shortCode) {
+            const urlCurta = `${window.location.origin}/api/${shortCode}`;
+            this.resultadoElement.innerHTML = `Link curto: <a href="${urlCurta}" target="_blank">${urlCurta}</a>`;
+            this.resultadoElement.className = 'sucesso';
+        }
+
+        mostrarErro(mensagem) {
+            this.resultadoElement.textContent = mensagem;
+            this.resultadoElement.className = 'erro';
+        }
+    }
+
+    new EncurtadorApp();
+</script>
+</body>
+</html>
